@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Resume Builder</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <!-- Navbar Section -->
+    <nav>
+        <ul>
+            <li><a class="logo1" href="#home"><i class="fa fa-address-card-o" style="font-size:24px"></i>Build.</a><a class="logo2">Resume</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button id="createCvButton"><a href="resumepage.html">Create CV</a></button>
+    </nav>
+
+    <!-- Slideshow Section -->
+<div id="home" class="slideshow-container">
+    <!-- Slide 1 -->
+    <div class="mySlides">
+        <!-- <img src="images/slide1.png" alt="Image 1"> -->
+        <div class="slide-text" >
+            <h1>Welcome to Resume Builder</h1>
+            <h2>Only 2% of resumes make it past the first round. Be in the top 2%</h2><br>
+            <a href="resumepage.html" class="create-button">Start Now</a>
+        </div>
+    </div>
+    
+    <!-- Slide 2 -->
+    <div class="mySlides">
+        <!-- <img src="image2.jpg" alt="Image 2"> -->
+        <div class="slide-text">
+            <h1>Create Your Professional Resume</h1>
+            <h2>Showcase Your Skills and Achievements</h2><br>
+            <a href="resumepage.html" class="create-button">Start Now</a>
+        </div>
+    </div>
+    
+    <!-- Slide 3 -->
+    <div class="mySlides">
+        <!-- <img src="image3.jpg" alt="Image 3"> -->
+        <div class="slide-text">
+            <h1>Land Your Dream Job</h1>
+            <h2>Get Noticed by Employers</h2><br>
+            <a href="resumepage.html" class="create-button">Get Started</a>
+        </div>
+    </div>
+    
+    <!-- Slideshow navigation dots -->
+    <div style="text-align: center; margin-top: 20px;">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+</div>
+<script>
+    let slideIndex = 0;
+
+    // Function to show the slides
+    function showSlides() {
+        let slides = document.getElementsByClassName("mySlides");
+        let dots = document.getElementsByClassName("dot");
+
+        // Hide all slides
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+        }
+
+        // Reset slideIndex if it exceeds the number of slides
+        if (slideIndex >= slides.length) {
+            slideIndex = 0;
+        }
+
+        // Remove "active" class from all dots
+        for (let i = 0; i < dots.length; i++) {
+            dots[i].classList.remove("active");
+        }
+
+        // Show the current slide and set the corresponding dot to "active"
+        slides[slideIndex].style.display = "block";
+        dots[slideIndex].classList.add("active");
+
+        // Move to the next slide
+        slideIndex++;
+
+        // Change slide every 3 seconds (3000 milliseconds)
+        setTimeout(showSlides, 3000);
+    }
+
+    // Start the slideshow when the page loads
+    window.onload = function () {
+        showSlides();
+    };
+</script>
+
+
+    <!-- About Section -->
+    <section id="about">
+        <!-- <h2>About Resume Builder</h2> -->
+         <marquee behavior="80%" direction="left"><p class="fs-15">&copy;Copyright 2023. All Rights Reserved - <span>build.resume</span></p></marquee>
+    </section>
+</body>
+</html>

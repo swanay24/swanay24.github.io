@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Resume Builder</title>
+
+<!-- single css -->
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+<div class="container">
+
+<a href="Home.html" class="navbar-brand">
+<span class="navbar-brand-text">build <span>resume.</span></span>
+</a>
+
+</div>
+</nav>
+
+
+<!-- ======================
+FORM SECTION
+====================== -->
+
+<section id="about-sc">
+
+<div class="container">
+
+<form class="cv-form" id="cv-form">
+
+<!-- ABOUT SECTION -->
+
+<div class="cv-form-blk">
+
+<div class="cv-form-row-title">
+<h3>About</h3>
+</div>
+
+<div class="cols-3">
+
+<div class="form-elem">
+<label class="form-label">First Name</label>
+<input type="text" class="form-control firstname" onkeyup="generateCV()">
+</div>
+
+<div class="form-elem">
+<label class="form-label">Middle Name</label>
+<input type="text" class="form-control middlename" onkeyup="generateCV()">
+</div>
+
+<div class="form-elem">
+<label class="form-label">Last Name</label>
+<input type="text" class="form-control lastname" onkeyup="generateCV()">
+</div>
+
+</div>
+
+
+<div class="cols-3">
+
+<div class="form-elem">
+<label class="form-label">Profile Image</label>
+<input type="file" class="form-control image" accept="image/*" onchange="previewImage()">
+</div>
+
+<div class="form-elem">
+<label class="form-label">Designation</label>
+<input type="text" class="form-control designation" onkeyup="generateCV()">
+</div>
+
+<div class="form-elem">
+<label class="form-label">Address</label>
+<input type="text" class="form-control address" onkeyup="generateCV()">
+</div>
+
+</div>
+
+
+<div class="cols-3">
+
+<div class="form-elem">
+<label class="form-label">Email</label>
+<input type="text" class="form-control email" onkeyup="generateCV()">
+</div>
+
+<div class="form-elem">
+<label class="form-label">Phone</label>
+<input type="text" class="form-control phoneno" onkeyup="generateCV()">
+</div>
+
+<div class="form-elem">
+<label class="form-label">Summary</label>
+<input type="text" class="form-control summary" onkeyup="generateCV()">
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ======================
+SKILLS
+====================== -->
+
+<div class="cv-form-blk">
+
+<div class="cv-form-row-title">
+<h3>Skills</h3>
+</div>
+
+<div class="repeater">
+
+<div data-repeater-list="skills">
+
+<div data-repeater-item>
+
+<div class="cv-form-row cv-form-row-skills">
+
+<div class="form-elem">
+<label class="form-label">Skill</label>
+<input type="text" class="form-control skill" onkeyup="generateCV()">
+</div>
+
+<button data-repeater-delete type="button" class="repeater-remove-btn">-</button>
+
+</div>
+
+</div>
+
+</div>
+
+<button type="button" data-repeater-create class="repeater-add-btn">Add Skill</button>
+
+</div>
+
+</div>
+
+
+</form>
+
+</div>
+
+</section>
+
+
+<!-- ======================
+CV PREVIEW
+====================== -->
+
+<section id="preview-sc" class="print_area">
+
+<div class="container">
+
+<div class="preview-cnt">
+
+<!-- LEFT SIDE -->
+
+<div class="preview-cnt-l bg-green text-white">
+
+<div class="preview-blk">
+
+<div class="preview-image">
+<img id="image_dsp" src="">
+</div>
+
+<div class="preview-item">
+<span class="preview-item-val" id="fullname_dsp"></span>
+</div>
+
+<div class="preview-item">
+<span id="designation_dsp"></span>
+</div>
+
+</div>
+
+
+<div class="preview-blk">
+
+<div class="preview-blk-title">
+<h3>About</h3>
+</div>
+
+<div class="preview-item">
+<span id="phoneno_dsp"></span>
+</div>
+
+<div class="preview-item">
+<span id="email_dsp"></span>
+</div>
+
+<div class="preview-item">
+<span id="address_dsp"></span>
+</div>
+
+<div class="preview-item">
+<span id="summary_dsp"></span>
+</div>
+
+</div>
+
+
+<div class="preview-blk">
+
+<div class="preview-blk-title">
+<h3>Skills</h3>
+</div>
+
+<div id="skills_dsp"></div>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+
+<div class="preview-cnt-r">
+
+<div class="preview-blk">
+
+<div class="preview-blk-title">
+<h3>Achievements</h3>
+</div>
+
+<div id="achievements_dsp"></div>
+
+</div>
+
+
+<div class="preview-blk">
+
+<div class="preview-blk-title">
+<h3>Education</h3>
+</div>
+
+<div id="educations_dsp"></div>
+
+</div>
+
+
+<div class="preview-blk">
+
+<div class="preview-blk-title">
+<h3>Experience</h3>
+</div>
+
+<div id="experiences_dsp"></div>
+
+</div>
+
+
+<div class="preview-blk">
+
+<div class="preview-blk-title">
+<h3>Projects</h3>
+</div>
+
+<div id="projects_dsp"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ======================
+PRINT BUTTON
+====================== -->
+
+<section class="print-btn-sc">
+
+<div class="container">
+
+<button class="print-btn" onclick="printCV()">Print CV</button>
+
+</div>
+
+</section>
+
+
+<!-- ======================
+JS
+====================== -->
+
+<!-- jquery -->
+<script src="https://code.jquery.com/jquery-3.6.4.js"></script>
+
+<!-- repeater -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.repeater/1.2.1/jquery.repeater.js"></script>
+
+<!-- single js file -->
+<script src="js/script.jss"></script>
+
+</body>
+</html>
